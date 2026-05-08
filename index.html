@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>html.index</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="brand-mark"></span>
+      <span class="brand-sub">Making Life Easier For Our Newbies</span>
+    </div>
+    <div class="nav-search">
+      <input type="text" id="globalSearch" placeholder="Search campus values, tips…" autocomplete="off"/>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+      <li><a href="#map" class="nav-link" data-page="map">Campus Map</a></li>
+      <li><a href="#bring" class="nav-link" data-page="bring">What to Bring</a></li>
+      <li><a href="#life" class="nav-link" data-page="life">Campus Life</a></li>
+      <li><a href="#faq" class="nav-link" data-page="faq">FAQs</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ========== PAGE: HOME ========== -->
+  <section class="page active" id="home">
+    <div class="hero">
+      <div class="hero-bg">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">Welcome To Your Home Away From Home</div>
+        <h1 class="hero-title">Your NWU Journey<br/><em>Starts Here.</em></h1>
+        <p class="hero-desc">Everything you need to know about your new home at North West University is right here, specially made for you.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="goTo('map')">Explore Campus</button>
+          <button class="btn btn-outline" onclick="goTo('bring')">Pack Your Bags</button>
+        </div>
+      </div>
+      <div class="hero-card-stack">
+        <div class="stat-card sc1">
+          <span class="sc-num">45K+</span>
+          <span class="sc-label">Students</span>
+        </div>
+        <div class="stat-card sc2">
+          <span class="sc-num">3</span>
+          <span class="sc-label">Campuses</span>
+        </div>
+        <div class="stat-card sc3">
+          <span class="sc-num">1869</span>
+          <span class="sc-label">Founded</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overview Cards -->
+    <div class="section-inner">
+      <div class="section-label">What You'll Find Here</div>
+      <h2 class="section-title">Your Complete First-Year Guide</h2>
+      <div class="overview-grid">
+        <div class="ov-card" onclick="goTo('map')">
+          <div class="ov-icon">🗺️</div>
+          <h3>Campus Map</h3>
+          <p>Directions across campuses from main buildings, lecture halls, student residences and to all the services you might need.</p>
+          <span class="ov-link">Explore →</span>
+        </div>
+        <div class="ov-card" onclick="goTo('bring')">
+          <div class="ov-icon">🎒</div>
+          <h3>What to Bring</h3>
+          <p>A clear checklist of what you should bring with you, from your stationary, your room essentials, your technology devices and what you will need in your everyday life.</p>
+          <span class="ov-link">Pack →</span>
+        </div>
+        <div class="ov-card" onclick="goTo('life')">
+          <div class="ov-icon">⚖️</div>
+          <h3>Campus Life Tips</h3>
+          <p>Senior students can also be of help in advicing how to balance academics, social life, wellbeing and finances pretty well.</p>
+          <span class="ov-link">Read Tips →</span>
+        </div>
+        <div class="ov-card" onclick="goTo('faq')">
+          <div class="ov-icon">💬</div>
+          <h3>FAQs</h3>
+          <p>Answers to the most common questions new NWU students ask mainly about registraion, fees, accomodation and so on.</p>
+          <span class="ov-link">Get Answers →</span>
+        </div>
+      </div> 
+    </div>
+
+    <!-- Virtual Tour Strip -->
+    <div class="tour-strip">
+      <div class="tour-inner">
+        <div class="tour-text">
+          <h3>🎓 Take a Virtual Campus Tour</h3>
+          <p>Get a feel for NWU way before you even arrive there, explore important buildings, faculties, and student residences.</p>
+        </div>
+        <button class="btn btn-gold tourBtn" data-campus="Mafikeng">Start Virtual Tour Mafikeng Campus</button>
+        <button class="btn btn-gold tourBtn" data-campus="Potchefstroom">Start Virtual Tour Potchefstroom Campus</button>
+        <button class="btn btn-gold tourBtn" data-campus="Vanderbijlpark">Start Virtual Tour Vanderbijlpark Campus</button>
+      </div>
+    </div>
+
+    <!-- NWU Values -->
+    <div class="section-inner">
+      <div class="section-label">Who Exactly Are We</div>
+      <h2 class="section-title">NWU Core Values</h2>
+      <div class="values-grid" id="valuesGrid">
+        <div class="value-pill">🤝 Integrity</div>
+        <div class="value-pill">🌍 Ubuntu & Respect</div>
+        <div class="value-pill">📚 Academic Excellence</div>
+        <div class="value-pill">💡 Innovation</div>
+        <div class="value-pill">♿ Inclusivity</div>
+        <div class="value-pill">🌱 Sustainability</div>
+        <div class="value-pill">🔬 Research-led Learning</div>
+        <div class="value-pill">🤜 Community Engagement</div>
+      </div>
+    </div>
+
+    <div class="helpful-bar" id="homeHelpful">
+      <span>Was this overview helpful?</span>
+      <button class="hb-btn yes" data-page="home">👍 Yes</button>
+      <button class="hb-btn no" data-page="home">👎 No</button>
+    </div>
+  </section>
+
+  <!-- ========== PAGE: CAMPUS MAP ========== -->
+  <section class="page" id="map">
+    <div class="page-hero map-hero">
+      <div class="ph-content">
+        <div class="section-label">Navigate NWU</div>
+        <h1>Campus Map &<br/>Directions</h1>
+        <p>Find your way around North West University with ease.</p>
+      </div>
+    </div>
+
+    <div class="section-inner">
+      <div class="map-container">
+        <div class="map-visual" id="mapVisual">
+          <div class="map-legend">
+            <span>🔵 Academics</span>
+            <span>🟢 Res & Social life</span>
+            <span>🟡 Services offered</span>
+          </div>
+          <div class="campus-grid">
+            <div class="campus-building academic" data-info="Main Administration Building — home to Student Affairs, Registration and Bursaries." data-dir="Enter via Main Gate on Hoffman Street. Building is straight ahead." style="grid-column:2;grid-row:1">
+              🏛️<br/><small>Admin Buildings</small>
+            </div>
+            <div class="campus-building academic" data-info="Ferdinand Postma Library — 24/7 study rooms, digital resources and printing services." data-dir="From Admin Hub, walk south 200m along the palm-lined avenue." style="grid-column:3;grid-row:1">
+              📚<br/><small>Libraries</small>
+            </div>
+            <div class="campus-building academic" data-info="Faculty of Natural & Agricultural Sciences — labs, lecture halls and postgrad offices." data-dir="East of the Library, follow the science quad signs." style="grid-column:4;grid-row:2">
+              🔬<br/><small>Lecture Halls</small>
+            </div>
+            <div class="campus-building academic" data-info="Faculty of Law — moot court, lecture rooms and student law clinic." data-dir="North-east corner of campus, accessible from Gate 3." style="grid-column:1;grid-row:2">
+              ⚖️<br/><small>Lecture Offices</small>
+            </div>
+            <div class="campus-building social" data-info="Aula & Student Centre — events venue, SASCO office, SRC and student organizations." data-dir="Central campus, follow the paved walkway from the Library." style="grid-column:3;grid-row:2">
+              🎭<br/><small>SRC Offices</small>
+            </div>
+            <div class="campus-building social" data-info="Sports Complex — gym, swimming pool, athletics track and sports fields." data-dir="South-west of campus near Gate 5 on Beyers Naudé Drive." style="grid-column:2;grid-row:3">
+              🏊<br/><small>Sports Facilities</small>
+            </div>
+            <div class="campus-building service" data-info="Campus Health — free consultations for registered students, GP and mental health support." data-dir="Behind the Admin Hub, signed from main walkway." style="grid-column:1;grid-row:3">
+              🏥<br/><small>Health Centres</small>
+            </div>
+            <div class="campus-building service" data-info="Cafeteria & Food Court — daily meals, coffee bar and fast food." data-dir="Adjacent to the Aula, open 07:00–20:00 weekdays." style="grid-column:4;grid-row:3">
+              🍽️<br/><small>Cafeterias/The Famous BossMike</small>
+            </div>
+            <div class="campus-building social" data-info="Residence Halls — Kosies including Noordhof, Oranje, Woburnhoek and others." data-dir="Northern section of campus — shuttle stops at each res gate." style="grid-column:3;grid-row:3">
+              🏠<br/><small>Residence Buildings</small>
+            </div>
+            <div class="campus-building service" data-info="IT Services & Computer Labs — free Wi-Fi hotspots, printing and tech support." data-dir="Ground floor of the FP Library building." style="grid-column:1;grid-row:1">
+              💻<br/><small>Services</small>
+            </div>
+          </div>
+        </div>
+        <div class="map-info-panel" id="mapInfoPanel">
+          <div class="mip-placeholder">
+            <span>👆</span>
+            <p>Click any building on the map to see details and directions.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="directions-cards">
+        
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="helpful-bar" id="mapHelpful">
+      <span>Were these directions helpful?</span>
+      <button class="hb-btn yes" data-page="map">👍 Yes</button>
+      <button class="hb-btn no" data-page="map">👎 No</button>
+    </div>
+  </section>
+
+  <!-- ========== PAGE: WHAT TO BRING ========== -->
+  <section class="page" id="bring">
+    <div class="page-hero bring-hero">
+      <div class="ph-content">
+        <div class="section-label">Pack Smart</div>
+        <h1>What to Bring<br/>to Campus</h1>
+        <p>Check off every essential before you leave home.</p>
+      </div>
+    </div>
+
+    <div class="section-inner">
+      <div class="checklist-header">
+        <div class="cl-progress">
+          <span id="clCount">0 / 0</span> items checked
+          <div class="cl-bar"><div class="cl-fill" id="clFill"></div></div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="resetChecklist">Reset All</button>
+      </div>
+
+      <div class="checklist-grid" id="checklistGrid">
+
+        <div class="cl-category">
+          <h3>📄 Documents & Admin</h3>
+          <ul class="cl-list">
+            <li><label><input type="checkbox" class="cl-item"/> South African ID / Passport</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Acceptance / Offer Letter</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> NSFAS / Bursary letter (if applicable)</label></li>
+           <li><label><input type="checkbox" class="cl-item"/> Certified matric certificate</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Passport photos (x4)</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Proof of payment / registration</label></li>
+          </ul>
+        </div>
+
+        <div class="cl-category">
+          <h3>💻 Tech & Stationery</h3>
+          <ul class="cl-list">
+            <li><label><input type="checkbox" class="cl-item"/> Laptop</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Laptop charger + power bank</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> USB flash drives (x2 at least)</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Notebooks and A4 pads</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Pens, highlighters, correction fluid</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Calculator</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Headphones / earphones</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Extension cord with surge protector</label></li>
+          </ul>
+        </div>
+
+        <div class="cl-category">
+          <h3>🛏️ Bedding & Room (Res Students)</h3>
+          <ul class="cl-list">
+            <li><label><input type="checkbox" class="cl-item"/> Single bed linen set (x2)</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Duvet / blankets</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Pillows (x2)</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Towels (bath + face)</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Laundry bag + detergent</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Small fan or heater</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Lock for your room</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Clothes hangers</label></li>
+          </ul>
+        </div>
+
+        <div class="cl-category">
+          <h3>🧴 Toiletries & Health</h3>
+          <ul class="cl-list">
+            <li><label><input type="checkbox" class="cl-item"/> Toothbrush, toothpaste & floss</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Soap / body wash & shampoo</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Sunscreen</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Deodorant</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> First-aid kit (plasters, pain tabs)</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Chronic medication if taking some</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Feminine hygiene products</label></li>
+          </ul>
+        </div>
+
+        <div class="cl-category">
+          <h3>👕 Clothing & Shoes</h3>
+          <ul class="cl-list">
+            <li><label><input type="checkbox" class="cl-item"/> Casual everyday wear</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Formal attire for presentations</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Winter clothes</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Comfortable walking shoes</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Flip-flops (for res showers)</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Sportswear if you'll be taking part in sports / gym clothes if you want to join gym</label></li>
+          </ul>
+        </div>
+
+        <div class="cl-category">
+          <h3>🍳 Kitchen & Food (Res)</h3>
+          <ul class="cl-list">
+            <li><label><input type="checkbox" class="cl-item"/> Plate, mug, cutlery set</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Kettle</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> Food containers</label></li>
+            <li><label><input type="checkbox" class="cl-item"/> water bottle</label></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="helpful-bar" id="bringHelpful">
+      <span>Was this checklist helpful?</span>
+      <button class="hb-btn yes" data-page="bring">👍 Yes</button>
+      <button class="hb-btn no" data-page="bring">👎 No</button>
+    </div>
+  </section>
+
+  <!-- ========== PAGE: CAMPUS LIFE ========== -->
+  <section class="page" id="life">
+    <div class="page-hero life-hero">
+      <div class="ph-content">
+        <div class="section-label">Thrive at NWU</div>
+        <h1>Campus Life<br/>Tips</h1>
+        <p>Simple, proven guidelines to help you balance it all.</p>
+      </div>
+    </div>
+
+    <div class="section-inner">
+      <div class="life-tabs">
+        <button class="lt-tab active" data-tab="academics">📚 Academics</button>
+        <button class="lt-tab" data-tab="social Life">🤝 Social Life</button>
+        <button class="lt-tab" data-tab="wellBeing">💆 WellBeing</button>
+        <button class="lt-tab" data-tab="finance">💰 Finance</button>
+      </div>
+
+      <div class="life-tab-content active" id="tab-academics">
+        <div class="tip-grid">
+          <div class="tip-card">
+            <div class="tip-num">01</div>
+            <h4>Attend Every Lecture</h4>
+            <p> Attend every class.</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">02</div>
+            <h4>Use eFundi Daily</h4>
+            <p>Efundi contains all your study resources, announcements, your grades and assignment submissions. Make sure you log in everyday.</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">03</div>
+            <h4>Form Study Groups</h4>
+            <p>Find 3–5 classmates in your module and a group for group assignments.</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">04</div>
+            <h4>Visit Your Lecturer's Office Hours</h4>
+            <p>Every lecturer has office hours. Go before you're struggling, not after. It helps you understand content better and not be left behind.</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">05</div>
+            <h4>Plan With a Semester Calendar</h4>
+            <p>Download the official semester calendar from the NWU website. Mark all test dates, submission deadlines and public holidays at the start of term to avoid any surprises.</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">06</div>
+            <h4>Use the Writing Centre</h4>
+            <p>NWU's Writing Centre offers free academic writing assistance.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="life-tab-content" id="tab-social">
+        <div class="tip-grid">
+          <div class="tip-card">
+            <div class="tip-num">01</div>
+            <h4>Extramural Activities</h4>take part in Gym or even Sports like soccer and netball.</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">02</div>
+            <h4>Respect Res Culture</h4>
+            <p>Each residence has traditions and house rules so respect them and create a safe space for every student</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">03</div>
+            <h4>Attend O-Week Events</h4>
+            <p>Orientation Week is your single best opportunity to meet people across all faculties and even make friends. Go to as many events as possible as it can help you feel included.</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">04</div>
+            <h4>Set Healthy Boundaries</h4>
+            <p>Learn to say no when academics or rest require it. True friends will understand.</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">05</div>
+            <h4>Get Involved in SRC</h4>
+            <p>It is important to attend open SRC meetings and vote during elections.</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">06</div>
+            <h4>Volunteer in the Community</h4>
+            <p>NWU has strong community engagement programmes. Volunteering in NWU builds character, inclusivity and it boosts your CV.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="life-tab-content" id="tab-wellness">
+        <div class="tip-grid">
+          <div class="tip-card">
+            <div class="tip-num">01</div>
+            <h4>Use Campus Health Services</h4>
+            <p>The Campus Health Centre offers free GP consultations, contraception, mental health support and referrals.</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">02</div>
+            <h4>Sleep 7–9 Hours</h4>
+            <p>Less sleep has a negative impact on your academics so make sure to get enough sleep so your mind can reset.</p>
+          </div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">03</div>
+            <h4>Seek Mental Health Support Early</h4>
+            <p>The NWU Student Counselling Unit provides free, confidential counselling. First year can be overwhelming therefore, talking to someone is a sign of strength, not weakness.</p>
+          </div>
+         
+          </div>
+          
+      </div>
+
+      <div class="life-tab-content" id="tab-finance">
+        <div class="tip-grid">
+          <div class="tip-card">
+            <div class="tip-num">01</div>
+            <h4>Create a Monthly Budget</h4>
+            <p>List all income (NSFAS, bursary, allowance) and all expenses (food, transport, airtime, toiletries) this will help manage money better and get everything you.</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">02</div>
+            <h4>Understand Your NSFAS Allowances</h4>
+            <p>NSFAS covers registration, tuition, accommodation and a living allowance. Know the exact amounts and payment dates to avoid being caught short mid-month.</p>
+          <div class="tip-card"><div class="tip-num">03</div>
+            <h4>Use Student Discounts</h4>
+            <p>Your NWU student card unlocks discounts at local businesses, cinemas, transport services and more. Always ask "do you offer a student discount?" first.</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">04</div>
+            <h4>Apply for Emergency Funding</h4>
+            <p>NWU's Student Affairs office has emergency bursary funds available. If you're in financial difficulty, visit them immediately and know if you can get help.</p>
+          </div>
+          <div class="tip-card">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="helpful-bar" id="lifeHelpful">
+      <span>Were these tips helpful?</span>
+      <button class="hb-btn yes" data-page="life">👍 Yes</button>
+      <button class="hb-btn no" data-page="life">👎 No</button>
+    </div>
+  </section>
+
+  <!-- ========== PAGE: FAQs ========== -->
+  <section class="page" id="faq">
+    <div class="page-hero faq-hero">
+      <div class="ph-content">
+        <div class="section-label">Got Questions?</div>
+        <h1>Frequently Asked<br/>Questions</h1>
+        <p>Straight answers to what new NWU students ask most.</p>
+      </div>
+    </div>
+
+    <div class="section-inner">
+      <div class="faq-categories">
+        <button class="faq-cat active" data-cat="all">All</button>
+        <button class="faq-cat" data-cat="registration">Registration</button>
+        <button class="faq-cat" data-cat="accommodation">Accommodation</button>
+        <button class="faq-cat" data-cat="fees">Fees & NSFAS</button>
+        <button class="faq-cat" data-cat="academic">Academic</button>
+        <button class="faq-cat" data-cat="campus">Campus Life</button>
+      </div>
+
+      <div class="faq-list" id="faqList">
+
+        <div class="faq-item" data-cat="registration">
+          <button class="faq-question">When does registration open and how do I register? <span class="faq-arrow">▼</span></button>
+          <div class="faq-answer">
+            <p>NWU online registration typically opens in November/December for the following academic year. Log in to the NWU student portal (nwuportal.nwu.ac.za) with your student number and PIN received in your acceptance letter. Follow the step-by-step module selection process. If you miss online registration, visit Student Administration in person during the walk-in registration period in January.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="registration">
+          <button class="faq-question">What is my student number and where do I find it? <span class="faq-arrow">▼</span></button>
+          <div class="faq-answer">
+            <p>Your student number is in your official offer/acceptance letter sent by NWU Admissions. It is an 8-digit number (e.g., 12345678). This number is used for everything including eFundi login, library access, cafeteria card and exam entry. Keep it memorised and written down safely.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="accommodation">
+          <button class="faq-question">How do I apply for a residence on campus? <span class="faq-arrow">▼</span></button>
+          <div class="faq-answer">
+            <p>Residence applications open when you receive your acceptance letter. Apply online via the NWU student portal under "Accommodation." Residences are allocated based on distance from home, academic merit and availability. If you don't get a res placement, contact Housing & Residence Affairs so that they maintain a waiting list and can assist with off-campus accommodation listings in North West University.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="accommodation">
+          <button class="faq-question">What is the difference between on camp and off camp res? <span class="faq-arrow">▼</span></button>
+          <div class="faq-answer">
+            <p><strong>On campus res:</strong> NWU-managed on-campus accommodation with meals, house committee, house parents and structured rules. Great for social life and safety. Includes all utilities.<br/><br/><strong>Digs:</strong> Private off-campus rental housing. You sign a lase agreement that tou will say there. The landloard has to provide services tha NWU assigned them to.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="fees">
+          <button class="faq-question">How does NSFAS work at NWU? <span class="faq-arrow">▼</span></button>
+          <div class="faq-answer">
+            <p>NSFAS (National Student Financial Aid Scheme) covers tuition, registration fees, accommodation and a monthly living allowance for qualifying students. Apply at nsfas.org.za before the February deadline. NWU uploads your academic results directly to NSFAS. Allowances are paid monthly via your bank account. Visit the NWU Bursaries Office (Admin Hub) if your NSFAS is delayed or you have queries about your allocation.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="fees">
+          <button class="faq-question">What happens if I can't pay my fees? <span class="faq-arrow">▼</span></button>
+          <div class="faq-answer">
+            <p>Don't panic. Visit the NWU Bursaries & Financial Aid Office immediately. Options include: NSFAS application, NWU Merit Bursaries, external bursary applications (many companies sponsor NWU students), NWU Emergency Funding, and payment plan arrangements. You will not be de-registered mid-semester for financial reasons if you are actively engaging with the office. Communication is key don't avoid it.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="academic">
+          <button class="faq-question">What is eFundi and how do I use it? <span class="faq-arrow">▼</span></button>
+          <div class="faq-answer">
+            <p>eFundi is NWU's Learning Management System. Access it at efundi.nwu.ac.za using your student number and portal password. Every module you are registered for appears as a "site." Here you'll find: lecture slides and recordings, assignment instructions and submission portals, announcements from lecturers, quiz/test portals, and your semester marks. Check it daily to avoid missing an announcement can mean missing a test.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="academic">
+          <button class="faq-question">What is the minimum pass mark and how do supplementary exams work? <span class="faq-arrow">▼</span></button>
+          <div class="faq-answer">
+            <p>The minimum pass mark at NWU is 50% per module. Some modules (especially in Health Sciences and Engineering) require a sub-minimum of 40% in both the semester mark and exam mark. If you score between 40–49% in a module, you may qualify for a supplementary (sup) exam. Supplementary exams are written in January/February. A sup pass grants you 50% for the module. Check your faculty's specific rules as requirements vary.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="academic">
+          <div class="faq-answer">
+            <p>Yes, but within a specific window. Module changes can be made within the first 2 weeks of semester via the student portal or at Student Administration. Faculty changes (e.g., from Science to Commerce) require an internal transfer application and are subject to admission requirements of the new faculty. See your faculty's Student Advisor and they will guide you through the process without judgment.</p>
+          </div>
+        </div>
+        </div>
+
+        <div class="faq-item" data-cat="campus">
+          <button class="faq-question">Is campus safe? What security is available? <span class="faq-arrow">▼</span></button>
+          <div class="faq-answer">
+            <p>North West University has 24/7 campus security with boom gate access control, CCTV surveillance and foot patrols. Emergency call boxes (yellow poles) are positioned across campus. The Campus Protection Unit number is always available on your student card. Residences have securities and access control. Safety tips: walk with friends at night and download the NWU Safety App.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="campus">
+          <button class="faq-question">How do I access Wi-Fi on campus? <span class="faq-arrow">▼</span></button>
+          <div class="faq-answer">
+            <p>NWU provides free Wi-Fi across campus via the "NWU" network. Connect with your student number and portal password. Data is capped per student per month (academic use only). For additional data, purchase NWU data bundles at the IT helpdesk in the FP Library. All residences also have Wi-Fi; so check with your house committee for the res-specific SSID and password.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="helpful-bar" id="faqHelpful">
+      <span>Did we answer your question?</span>
+      <button class="hb-btn yes" data-page="faq">👍 Yes</button>
+      <button class="hb-btn no" data-page="faq">👎 No</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">NWU</span>
+        <p>North-West University<br/>Three Campuses</p>
+      </div>
+      <div class="footer-links">
+        <h5>Quick Links</h5>
+        <a href="https://www.nwu.ac.za" target="_blank">nwu.ac.za</a>
+        <a href="https://efundi.nwu.ac.za" target="_blank">eFundi Portal</a>
+        <a href="https://nsfas.org.za" target="_blank">NSFAS</a>
+      </div>
+      <div class="footer-contact">
+        <h5>Contact</h5>
+        <p>📞 018 299 1111</p>
+        <p>📧 info@nwu.ac.za</p>
+        <p>📍 North West University</p>
+      </div>
+      <div class="footer-note">
+        <p>Always make sure verify information at <strong>nwu.ac.za</strong>.</p>
+        <p>Built for first-years, by those who care. 💛</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="tourOverlay">
+    <div class="modal modal-wide">
+      <button class="modal-close" id="tourClose">✕</button>
+      <div class="modal-body tour-modal-body">
+        <h2>NWU Virtual Campus Tour</h2>
+        <p class="tour-intro">Explore the main campus highlights and getting around tips. Use the buttons below to move through the stops.</p>
+        <div class="tour-stops">
+          <div class="tour-stop active">
+            <div class="ts-visual">🏛️</div>
+            <div class="ts-info">
+              <h4>Main Administration Hub</h4>
+              <p>Start at the Admin Hub for registration, student services, and campus orientation support.</p>
+              <p class="ts-tip">Tip: This is the first place to check for bursary and enrolment questions.</p>
+            </div>
+          </div>
+          <div class="tour-stop">
+            <div class="ts-visual">📚</div>
+            <div class="ts-info">
+              <h4>Ferdinand Postma Library</h4>
+              <p>Find study spaces, printing services, and online resources here. It is open late for exam prep.</p>
+              <p class="ts-tip">Tip: Create your library login during orientation.</p>
+            </div>
+          </div>
+          <div class="tour-stop">
+            <div class="ts-visual">🎓</div>
+            <div class="ts-info">
+              <h4>Lecture Halls & Faculties</h4>
+              <p>Check your timetable and faculty locations early so you know where your first lectures will be held.</p>
+              <p class="ts-tip">Tip: Arrive 10 minutes early on the first day to find the room.</p>
+            </div>
+          </div>
+          <div class="tour-stop">
+            <div class="ts-visual">🏋️</div>
+            <div class="ts-info">
+              <h4>Sports Complex</h4>
+              <p>Visit the gym, swimming pool, and athletics facilities to stay active and meet new people.</p>
+              <p class="ts-tip">Tip: Ask about student sports club sign-ups.</p>
+            </div>
+          </div>
+          <div class="tour-stop">
+            <div class="ts-visual">🍽️</div>
+            <div class="ts-info">
+              <h4>Cafeteria & Food Court</h4>
+              <p>Grab a meal, coffee, or a quick snack between classes. This is also a great social space.</p>
+              <p class="ts-tip">Tip: Look for weekly meal deals and campus specials.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tour-nav">
+          <button class="btn btn-outline" id="tourPrev" disabled>← Previous</button>
+          <span id="tourProgress">1 / 5</span>
+          <button class="btn btn-primary" id="tourNext">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
